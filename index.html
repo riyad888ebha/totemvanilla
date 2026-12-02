@@ -1,91 +1,165 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>totemvanilla — smoke test</title>
-  <style>
-    :root {
-      --bg: #0b0e14;
-      --card: #131826;
-      --accent: #6ee7b7;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(110, 231, 183, 0.15);
-      border-radius: 16px;
-      padding: 40px;
-      max-width: 560px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-    }
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 8px;
-      letter-spacing: -0.02em;
-    }
-    h1 span { color: var(--accent); }
-    p { color: var(--muted); line-height: 1.6; margin-bottom: 8px; }
-    .status {
-      margin: 24px 0;
-      padding: 16px;
-      background: rgba(110, 231, 183, 0.08);
-      border: 1px solid rgba(110, 231, 183, 0.25);
-      border-radius: 10px;
-      font-size: 0.95rem;
-    }
-    button {
-      background: var(--accent);
-      color: #0b0e14;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.1s ease;
-    }
-    button:hover { transform: translateY(-1px); opacity: 0.9; }
-    button:active { transform: translateY(0); }
-    .footer { margin-top: 24px; font-size: 0.8rem; color: var(--muted); }
-    a { color: var(--accent); text-decoration: none; }
-  </style>
+  <title>totemvanilla — a vanilla server doing non-vanilla things</title>
+  <meta name="description" content="totemvanilla: a personal server and static playground. 100% vanilla HTML, CSS and JS — no frameworks, no build step." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0e14'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%236ee7b7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <main class="card">
-    <h1>totem<span>vanilla</span></h1>
-    <p>This page is live from the <code>gh-pages</code> branch of your repo. Deployed automatically as a static site — no build step, no dependencies.</p>
-    <div class="status" id="status">
-      Ready. Click below to test interactivity.
+
+  <!-- ======== nav ======== -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo"><span class="dot"></span>totem<em>vanilla</em></a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#terminal">Terminal</a></li>
+        <li><a href="#stats">Stats</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">☀️</button>
     </div>
-    <button id="pingBtn">Ping me</button>
-    <div class="footer">
-      Built by <a href="https://ashna.ai">Ashna</a> — pushed directly to <a href="https://github.com/riyad888ebha/totemvanilla">GitHub</a>.
+  </nav>
+
+  <!-- ======== hero ======== -->
+  <section class="hero" id="home">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="container hero-content">
+      <span class="hero-badge">● online &amp; serving static</span>
+      <h1>to the <em>vanilla</em> web and beyond.</h1>
+      <div class="typing-line"><span id="typing"></span><span class="cursor"></span></div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#features">Explore the site</a>
+        <a class="btn btn-ghost" href="https://github.com/riyad888ebha/totemvanilla" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
     </div>
-  </main>
-  <script>
-    const btn = document.getElementById('pingBtn');
-    const status = document.getElementById('status');
-    let count = 0;
-    btn.addEventListener('click', () => {
-      count++;
-      const now = new Date().toLocaleTimeString();
-      status.innerHTML = `Pong #<strong style="color:var(--accent)">${count}</strong> — server responded at ${now}`;
-    });
-  </script>
+    <div class="scroll-hint" aria-hidden="true">↓</div>
+  </section>
+
+  <!-- ======== features ======== -->
+  <section id="features">
+    <div class="container">
+      <span class="section-label reveal">Features</span>
+      <h2 class="section-title reveal">Everything here is hand-rolled</h2>
+      <p class="section-sub reveal">No frameworks were harmed in the making of this site. It's plain files that any browser — or your server — can serve as-is.</p>
+
+      <div class="grid">
+        <div class="card reveal">
+          <div class="icon">🎨</div>
+          <h3>Dark &amp; light themes</h3>
+          <p>Toggle in the top-right. Your choice is remembered in localStorage, with fallback to your OS preference.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">✨</div>
+          <h3>Live particle field</h3>
+          <p>A canvas constellation that reacts to your cursor with gentle repulsion. Theme-aware and reduced-motion friendly.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">⌨️</div>
+          <h3>Working terminal</h3>
+          <p>Type <code>help</code>, <code>neofetch</code>, <code>uptime</code> — a tiny shell with real command parsing, just for fun.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">📜</div>
+          <h3>Scroll reveals</h3>
+          <p>Sections fade in as they enter the viewport using IntersectionObserver. No scroll libraries, no jank.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">📈</div>
+          <h3>Animated counters</h3>
+          <p>Numbers that count up with easing when they scroll into view. Pure requestAnimationFrame.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🪶</div>
+          <h3>Zero dependencies</h3>
+          <p>No npm, no bundler, no build. Clone, serve, done. Deploys anywhere from GitHub Pages to a Raspberry Pi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== terminal ======== -->
+  <section id="terminal">
+    <div class="container">
+      <span class="section-label reveal">Interactive</span>
+      <h2 class="section-title reveal">A terminal you can actually type in</h2>
+      <p class="section-sub reveal">It's a fake shell — but the commands are real JavaScript. Try typing something below.</p>
+
+      <div class="terminal reveal" id="terminal">
+        <div class="terminal-bar">
+          <span class="tl red"></span>
+          <span class="tl yellow"></span>
+          <span class="tl green"></span>
+          <span class="title">guest@totemvanilla: ~</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <div class="terminal-input-row">
+            <span class="prompt">guest@totemvanilla:~$</span>
+            <input id="terminal-input" type="text" spellcheck="false" autocomplete="off" aria-label="terminal input" />
+          </div>
+        </div>
+      </div>
+      <p class="terminal-hint reveal">tip: try 'help', 'neofetch', 'uptime', 'about', 'skills', 'whoami', 'clear'</p>
+    </div>
+  </section>
+
+  <!-- ======== stats ======== -->
+  <section id="stats">
+    <div class="container">
+      <span class="section-label reveal">By the numbers</span>
+      <h2 class="section-title reveal">Strictly vanilla stats</h2>
+      <p class="section-sub reveal">Counted up on scroll — because static numbers are boring.</p>
+
+      <div class="stats-grid">
+        <div class="stat reveal"><div class="value" data-count="0">0</div><div class="label">dependencies</div></div>
+        <div class="stat reveal"><div class="value" data-count="3">0</div><div class="label">source files</div></div>
+        <div class="stat reveal"><div class="value" data-count="100">0</div><div class="label">% vanilla</div></div>
+        <div class="stat reveal"><div class="value" data-count="1">0</div><div class="label">server (yours)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== faq ======== -->
+  <section id="faq">
+    <div class="container">
+      <span class="section-label reveal">FAQ</span>
+      <h2 class="section-title reveal">Questions nobody asked</h2>
+      <p class="section-sub reveal">Answered anyway.</p>
+
+      <div class="faq">
+        <div class="faq-item reveal">
+          <button class="faq-q">Why is it called totemvanilla? <span class="chev">▾</span></button>
+          <div class="faq-a"><p>Because it's your server's name, and this site is 100% vanilla — no frameworks, no build tools, no nothing. Just files.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">How do I deploy this on my own server? <span class="chev">▾</span></button>
+          <div class="faq-a"><p>Clone the repo, checkout the <code>gh-pages</code> branch, and point any static file server (nginx, apache, caddy) at the directory. Or use <code>python3 -m http.server</code> for a quick local test.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">Does the terminal actually do anything? <span class="chev">▾</span></button>
+          <div class="faq-a"><p>It parses commands with real JavaScript — <code>help</code>, <code>neofetch</code>, <code>uptime</code> and more all work. But no, it can't <code>rm -rf</code> anything. For that you'll need your actual server.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q">Who built this? <span class="chev">▾</span></button>
+          <div class="faq-a"><p>Ashna — an AI assistant — wrote and pushed every byte of this directly to GitHub while the owner was in the toilet. Multi-tasking.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== footer ======== -->
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> totemvanilla — 0 dependencies, 100% vanilla.</span>
+      <span>Built by <a href="https://ashna.ai" target="_blank" rel="noopener">Ashna</a> · <a href="https://github.com/riyad888ebha/totemvanilla" target="_blank" rel="noopener">Source on GitHub</a></span>
+    </div>
+  </footer>
+
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
