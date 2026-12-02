@@ -33,4 +33,4 @@ The site has an interactive fake shell. Type `help` to see what it can do — or
 
 ---
 
-Built by [Ashna](https://ashna.ai) · 100% vanilla, 0 dependencies.
+100% vanilla, 0 dependencies.
