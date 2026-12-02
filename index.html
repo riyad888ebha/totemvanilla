@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>totemvanilla — smoke test</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131826;
+      --accent: #6ee7b7;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(110, 231, 183, 0.15);
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--accent); }
+    p { color: var(--muted); line-height: 1.6; margin-bottom: 8px; }
+    .status {
+      margin: 24px 0;
+      padding: 16px;
+      background: rgba(110, 231, 183, 0.08);
+      border: 1px solid rgba(110, 231, 183, 0.25);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #0b0e14;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.1s ease;
+    }
+    button:hover { transform: translateY(-1px); opacity: 0.9; }
+    button:active { transform: translateY(0); }
+    .footer { margin-top: 24px; font-size: 0.8rem; color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>totem<span>vanilla</span></h1>
+    <p>This page is live from the <code>gh-pages</code> branch of your repo. Deployed automatically as a static site — no build step, no dependencies.</p>
+    <div class="status" id="status">
+      Ready. Click below to test interactivity.
+    </div>
+    <button id="pingBtn">Ping me</button>
+    <div class="footer">
+      Built by <a href="https://ashna.ai">Ashna</a> — pushed directly to <a href="https://github.com/riyad888ebha/totemvanilla">GitHub</a>.
+    </div>
+  </main>
+  <script>
+    const btn = document.getElementById('pingBtn');
+    const status = document.getElementById('status');
+    let count = 0;
+    btn.addEventListener('click', () => {
+      count++;
+      const now = new Date().toLocaleTimeString();
+      status.innerHTML = `Pong #<strong style="color:var(--accent)">${count}</strong> — server responded at ${now}`;
+    });
+  </script>
+</body>
+</html>
