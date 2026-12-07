@@ -1,0 +1,13 @@
+Thank you, riyad82 (ShoreSMP).
+
+Thanks for trusting sheduxdev works with the ShoreSMP Streamer Awards website, and for the freedom you gave on the design.
+
+Everything you need is in this archive. README.md explains how to run it and where to edit your content. LICENSE.md and EULA.md cover how the work may be used.
+
+Before you launch, please replace these placeholders with your real ones. The nominee list and category descriptions came from the previous site. The admin email awards-admin@example.com is a stand in. The Discord invite and the social preview address should match your own. They live in the Supabase tables and in config.js, and the README shows where.
+
+If anything breaks or you want a change, message me on Discord and I will help.
+
+Good luck with ShoreSMP Streamer Awards.
+
+sheduxdev works
